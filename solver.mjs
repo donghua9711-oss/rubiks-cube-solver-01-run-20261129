@@ -148,10 +148,9 @@ class Search {
   }
 }
 
-// Solve one facelet string: the improving search on the cube, then on its
+// Solve one cube object: the improving search on the cube, then on its
 // inverse, keeping the shorter of the two.
-function solveView(facelets, budget, par) {
-  const cube = Cube.fromFacelets(facelets);
+function solveCubeObject(cube, budget, par) {
   if (cube.isSolved()) return [];
 
   const start = budget.used;
@@ -170,6 +169,10 @@ function solveView(facelets, budget, par) {
     }
   }
   return best;
+}
+
+function solveView(facelets, budget, par) {
+  return solveCubeObject(Cube.fromFacelets(facelets), budget, par);
 }
 
 // Solve one facelet string. `budget` is shared across the set; `par` is the
